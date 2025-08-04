@@ -1,0 +1,147 @@
+/* Animaciones */
+@keyframes glow {
+    from {
+        opacity: 0.7;
+        text-shadow: 0 0 5px #f8d521;
+    }
+
+    to {
+        opacity: 1;
+        text-shadow: 0 0 20px #f8d521, 0 0 30px #ff0000;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Estilos principales */
+.container {
+    text-align: center;
+    margin: 0;
+    background: linear-gradient(to right, #0f0c29, #302b63);
+    color: #e0d6ff;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: 'Cinzel', serif;
+}
+
+.title {
+    font-size: 2.5rem;
+    color: #f8d521;
+    text-shadow: 0 0 10px #f8d521, 0 0 20px #ff0000;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    animation: glow 2s infinite alternate;
+}
+
+.ouijaBoard {
+    background: #121212;
+    border: 2px solid #f8d521;
+    border-radius: 10px;
+    padding: 30px;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(248, 213, 33, 0.3);
+}
+
+.input {
+    width: 80%;
+    padding: 12px;
+    margin: 10px 0;
+    font-size: 16px;
+    background: #1e1e1e;
+    color: #f8d521;
+    border: 1px solid #f8d521;
+    border-radius: 5px;
+}
+
+.button {
+    padding: 12px 25px;
+    background: linear-gradient(45deg, #8e2de2, #4a00e0);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: all 0.3s;
+}
+
+.buttonLoading {
+    padding: 12px 25px;
+    background: #333;
+    color: #888;
+    border: none;
+    border-radius: 5px;
+    cursor: not-allowed;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.answer {
+    margin-top: 40px;
+    background: rgba(30, 30, 30, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid #f8d521;
+}
+
+.answerText {
+    font-size: 1.5rem;
+    color: #f8d521;
+    animation: fadeIn 1.5s ease-in;
+}
+
+.ghost {
+    font-size: 1.8rem;
+    margin-right: 10px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.image {
+    max-width: 300px;
+    margin: 20px auto;
+    border-radius: 5px;
+    border: 2px solid #f8d521;
+}
+
+.error {
+    color: #ff4d4d;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+.note {
+    font-style: italic;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.subtitle {
+    color: #b8b8b8;
+    margin-bottom: 20px;
+}
