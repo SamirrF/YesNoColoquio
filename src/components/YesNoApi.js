@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import styles from "./YesNoApi.module.css";
-
+import axios from "axios";
 export function YesNoApi() {
   const [answer, setAnswer] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -15,9 +15,19 @@ export function YesNoApi() {
   };
 
   const validateQuestion = (text) => {
-    const endsWithQuestionMark = text.trim().endsWith("?");
-    const hasBothMarks = text.includes("¿") && text.includes("?");
-    return endsWithQuestionMark || hasBothMarks;
+    const trimmed = text.trim();
+    const endsWithQuestionMark = trimmed.endsWith("?");
+    const hasBothMarks = trimmed.includes("¿") && trimmed.includes("?");
+  
+    // Quitar signos y comprobar si queda texto real
+    const content = trimmed
+      .replace(/^¿/, "")  // quita ¿ inicial si existe
+      .replace(/\?$/, "") // quita ? final
+      .trim();
+  
+    const hasTextBetween = content.length > 0;
+  
+    return (endsWithQuestionMark || hasBothMarks) && hasTextBetween;
   };
 
   const fetchYesNo = async () => {
@@ -30,10 +40,11 @@ export function YesNoApi() {
     setError("");
     setLoading(true);
     try {
-      const response = await fetch("https://yesno.wtf/api");
-      const data = await response.json();
+      const { data } = await axios.get("https://yesno.wtf/api");
       setAnswer(data);
-    } catch (error) {
+      setQuestion(""); 
+    } catch (err) {
+      console.error(err);
       setError("🔮 Los espíritus no responden... Intenta más tarde.");
     } finally {
       setLoading(false);
