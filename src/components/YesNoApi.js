@@ -19,10 +19,10 @@ export function YesNoApi() {
     const endsWithQuestionMark = trimmed.endsWith("?");
     const hasBothMarks = trimmed.includes("¿") && trimmed.includes("?");
   
-    // Quitar signos y comprobar si queda texto real
+    // validacion para que no pongan ? sin nada
     const content = trimmed
-      .replace(/^¿/, "")  // quita ¿ inicial si existe
-      .replace(/\?$/, "") // quita ? final
+      .replace(/^¿/, "")  
+      .replace(/\?$/, "") 
       .trim();
   
     const hasTextBetween = content.length > 0;
